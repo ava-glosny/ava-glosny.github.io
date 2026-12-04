@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ava Glosny Portfolio</title>
+<meta name="description" content="Ava Glosny, computer science student at Florida Poly and iOS developer. Projects: Fit4Fitness and SkyGuard FL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident student developer, clean and direct, made for recruiters
+   IDEA: a developer's terminal: the page answers `whoami`
+   PICTURE: terminal window in the hero; each project gets its own drawn preview
+   COLOUR and TYPE: charcoal ground, lime accent (matches @avacodes brand); Space Grotesk + Inter
+   LAYOUT: hero, projects as large two-column rows, about, contact footer */
+:root{color-scheme:dark;--bg:#111412;--panel:#191d1a;--line:#2a302b;--ink:#eef2ec;--mute:#a1aa9f;--lime:#b8f135;--lime-d:#7da61c;--orange:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(17,20,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:"JetBrains Mono",monospace;font-weight:600;text-decoration:none}
+.logo b{color:var(--lime)}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);font-weight:500}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--panel)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.role{font-size:clamp(18px,2vw,21px);color:var(--mute);margin:18px 0 28px;max-width:34ch}
+.role strong{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:var(--lime);color:#111;border-color:var(--lime)}
+.btn.main:hover{background:#cbff52}
+.btn:not(.main):hover{border-color:var(--mute)}
+.term{background:#0b0d0c;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(184,241,53,.06);overflow:hidden;font:14px/1.7 "JetBrains Mono",monospace}
+.term .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:#141714}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a403b}
+.term .bar i:first-child{background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:20px 22px 24px;white-space:pre-wrap;overflow-wrap:anywhere}
+.p{color:var(--lime)}.k{color:var(--mute)}.o{color:var(--orange)}
+.cur{display:inline-block;width:9px;height:17px;background:var(--lime);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}html{scroll-behavior:auto}}
+section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.sec-title{font-size:clamp(32px,4vw,44px);margin-bottom:clamp(28px,4vw,48px)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,44px);margin-bottom:28px}
+.proj:nth-of-type(even) .art{order:2}
+.art{border-radius:14px;overflow:hidden;background:#0d100e;border:1px solid var(--line);aspect-ratio:4/3;display:grid;place-items:center}
+.art svg{width:100%;height:100%;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--lime);background:rgba(184,241,53,.1);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.proj h3{font-size:clamp(28px,3vw,36px);margin-bottom:12px}
+.proj p{margin:0 0 16px;color:#d5dbd3;max-width:60ch}
+.proj ul{margin:0 0 20px;padding-left:20px;color:#d5dbd3}
+.proj li{margin-bottom:6px}
+.proj li::marker{color:var(--lime)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;padding:0;list-style:none}
+.stack li{font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;color:var(--mute);margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.about p{margin:0 0 16px;color:#d5dbd3;max-width:62ch;font-size:17px}
+.facts{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;text-align:right;font-weight:500}
+footer{border-top:1px solid var(--line);padding:clamp(48px,7vw,88px) 0 40px}
+footer h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+footer p{color:var(--mute);margin:0 0 26px}
+.small{font-size:13px;color:var(--mute);margin-top:48px}
+@media(max-width:860px){.hero .wrap,.proj,.about{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .art{order:0}}
+@media(max-width:600px){.links a{padding:10px 8px}.term{font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">ava<b>@</b>glosny</a>
+  <div class="links">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Ava Glosny</h1>
+    <p class="role"><strong>Computer Science student at Florida Poly</strong> and iOS developer. I build and ship real apps, from the App Store to AI hackathons.</p>
+    <div class="btns">
+      <!-- Upload your resume to this repo as resume.pdf -->
+      <a class="btn main" href="resume.pdf">View resume</a>
+      <a class="btn" href="https://github.com/ava-glosny">GitHub</a>
+      <!-- Replace with your LinkedIn URL -->
+      <a class="btn" href="https://www.linkedin.com/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="term" aria-label="Terminal summary of Ava">
+    <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="p">ava@portfolio ~ %</span> whoami
+Ava Glosny · CS @ Florida Polytechnic University
+
+<span class="p">ava@portfolio ~ %</span> ls projects/
+<span class="o">fit4fitness/</span>    <span class="k"># iOS app, live on the App Store</span>
+<span class="o">skyguard-fl/</span>    <span class="k"># AI air-safety copilot, hackathon</span>
+
+<span class="p">ava@portfolio ~ %</span> cat interests.txt
+mobile apps · applied AI · cybersecurity
+
+<span class="p">ava@portfolio ~ %</span> <span class="cur"></span></pre>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2 class="sec-title">Projects</h2>
+
+  <article class="proj">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 300" id="f4f">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2621"/><stop offset="1" stop-color="#0d100e"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#g1)"/>
+        <circle cx="320" cy="60" r="90" fill="#b8f135" opacity=".06"/>
+        <rect x="130" y="22" width="140" height="270" rx="24" fill="#050605" stroke="#3a403b" stroke-width="2"/>
+        <rect x="138" y="30" width="124" height="254" rx="18" fill="#f7faf6"/>
+        <rect x="178" y="36" width="44" height="10" rx="5" fill="#050605"/>
+        <text x="150" y="70" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#111">Your progress</text>
+        <text x="150" y="86" font-family="Inter,sans-serif" font-size="9" fill="#667">Workouts this month</text>
+        <g id="heat"></g>
+        <rect x="150" y="200" width="100" height="32" rx="8" fill="#e8f0e4"/>
+        <text x="158" y="214" font-family="Inter,sans-serif" font-size="8" fill="#556">Why it works</text>
+        <rect x="158" y="220" width="70" height="4" rx="2" fill="#b9c4b5"/>
+        <rect x="150" y="240" width="48" height="30" rx="8" fill="#e8f0e4"/>
+        <rect x="202" y="240" width="48" height="30" rx="8" fill="#e8f0e4"/>
+        <text x="157" y="259" font-family="Inter,sans-serif" font-size="8" fill="#556">Macros</text>
+        <text x="209" y="259" font-family="Inter,sans-serif" font-size="8" fill="#556">Sleep</text>
+      </svg>
+    </div>
+    <div>
+      <span class="tag">iOS app · Live on the App Store</span>
+      <h3>Fit4Fitness</h3>
+      <p>A fitness app that teaches you why you train, not just what you did. I designed, built, and published it to the App Store on my own.</p>
+      <ul>
+        <li>Workout logging with a progress heat map to track consistency</li>
+        <li>Nutrition tracking: macros, sleep, and water</li>
+        <li>Explains the reasoning behind each exercise so users learn as they go</li>
+        <li>Built and run the app's own TikTok, Instagram, and X accounts to grow users</li>
+      </ul>
+      <ul class="stack"><li>iOS</li><li>App Store publishing</li><li>Product design</li></ul>
+      <div class="btns">
+        <!-- Replace # with your App Store link -->
+        <a class="btn main" href="#">View on the App Store</a>
+        <a class="btn" href="https://github.com/ava-glosny/fit4fitness">Code</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="#0b1210"/>
+        <g stroke="#1c2b25" stroke-width="1">
+          <path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/>
+        </g>
+        <path d="M95 30 L150 28 L160 70 L190 92 L215 140 L240 180 L262 228 L250 278 L228 280 L205 240 L182 200 L150 150 L120 100 L100 64 Z" fill="#16231d" stroke="#2f4a3c" stroke-width="1.5"/>
+        <g fill="none" stroke="#b8f135" stroke-opacity=".25">
+          <circle cx="200" cy="150" r="40"/><circle cx="200" cy="150" r="80"/><circle cx="200" cy="150" r="120"/>
+        </g>
+        <path d="M70 230 C140 200 180 160 220 120 S300 60 340 50" fill="none" stroke="#b8f135" stroke-width="3" stroke-dasharray="8 7"/>
+        <path d="M220 120 C250 150 290 160 330 210" fill="none" stroke="#ff8a3d" stroke-width="2.5"/>
+        <g transform="translate(220 120)">
+          <circle r="16" fill="#ff8a3d" opacity=".18"/><circle r="6" fill="#ff8a3d"/>
+        </g>
+        <g transform="translate(150 180)"><circle r="5" fill="#b8f135"/></g>
+        <g transform="translate(300 68)"><circle r="5" fill="#b8f135"/></g>
+        <rect x="246" y="96" width="118" height="44" rx="8" fill="#050807" stroke="#ff8a3d"/>
+        <text x="258" y="114" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#ff8a3d">HOLD · off route</text>
+        <text x="258" y="130" font-family="JetBrains Mono,monospace" font-size="9" fill="#a1aa9f">awaiting dispatcher</text>
+      </svg>
+    </div>
+    <div>
+      <span class="tag">Hackathon · Cleared for Takeoff: AI for Florida's Skies</span>
+      <h3>SkyGuard FL</h3>
+      <p>A prototype AI safety copilot for Florida's upcoming air taxis and Florida Poly's police aircraft. The AI reads and flags, code does the math, and a person makes every final call.</p>
+      <ul>
+        <li><strong>LaunchClear:</strong> reads FAA notices and checks flights against them, then suggests delays or reroutes for a dispatcher to approve</li>
+        <li><strong>RouteWatch:</strong> an anomaly model that flags air taxis drifting off course, descending unexpectedly, or circling</li>
+        <li><strong>AstroDispatch:</strong> turns campus incident reports into unit options with ETA, battery, wind, and airspace checks</li>
+        <li>Safety first: missing or stale data defaults to HOLD, and every action is logged</li>
+      </ul>
+      <ul class="stack"><li>Python</li><li>Gemini</li><li>Vertex AI</li><li>Google Cloud Run</li><li>Docker</li><li>OpenStreetMap</li></ul>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/ava-glosny/skyguard-fl">View on GitHub</a>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2 class="sec-title">About</h2>
+  <div class="about">
+    <div>
+      <p>I'm a computer science student at Florida Polytechnic University. I like building things people actually use, which is why I shipped Fit4Fitness to the App Store instead of keeping it as a class project.</p>
+      <p>Outside of my own apps, I'm in the campus Computer Club, where I work on a team building a campus navigation app, and I built SkyGuard FL for an AI hackathon. I also play softball for Florida Poly, so I've gotten good at managing my time.</p>
+      <p>I'm looking for internships in software development, especially mobile and applied AI.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>School</dt><dd>Florida Polytechnic University</dd></div>
+      <div><dt>Major</dt><dd>B.S. Computer Science</dd></div>
+      <div><dt>Graduating</dt><dd>2030</dd></div>
+      <div><dt>Athletics</dt><dd>Florida Poly Softball</dd></div>
+      <div><dt>Clubs</dt><dd>Computer Club, Cybersecurity Club</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>Open to internship opportunities. The best way to reach me is LinkedIn or email.</p>
+  <div class="btns">
+    <!-- Replace with your email: href="mailto:you@email.com" and show the address as the button text -->
+    <a class="btn main" href="https://www.linkedin.com/">Message me on LinkedIn</a>
+    <a class="btn" href="https://github.com/ava-glosny">GitHub</a>
+    <a class="btn" href="resume.pdf">Resume</a>
+  </div>
+  <p class="small">© 2026 Ava Glosny</p>
+</div></footer>
+
+<script>
+{
+  const g = document.getElementById('heat');
+  const vals = [0,2,3,1,0,3,2, 1,3,0,2,3,1,0, 2,3,3,1,0,2,3, 3,1,2,3,0,3,3, 2,3,1,3,3,2,3];
+  const cols = ['#e3ebe0','#cdeb8a','#a5d63a','#6f9e14'];
+  g.innerHTML = vals.map((v,i) => {
+    const x = 150 + (i % 7) * 14.5, y = 96 + Math.floor(i / 7) * 19;
+    return `<rect x="${x}" y="${y}" width="12" height="15" rx="3" fill="${cols[v]}"/>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
